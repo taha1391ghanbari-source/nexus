@@ -1,1 +1,17 @@
-
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.taha1391ghanbari_source.twa",
+      "sha256_cert_fingerprints": ["3F:62:1A:EA:17:CC:30:B1:7A:C6:B9:ED:5B:37:45:97:05:57:6B:38:D5:BE:0F:E9:17:75:18:21:6C:A4:29:5B"]
+    }
+  },
+  {
+    "relation": ["check_validation"],
+    "target": {
+      "namespace": "cafebazaar_twa",
+      "package_name": "io.github.taha1391ghanbari_source.twa"
+    }
+  }
+]
