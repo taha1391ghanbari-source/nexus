@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091128">
+<meta name="description" content="نکسوس؛ درگاه‌های زندگی ممکن">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نکسوس">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>نکسوس | NEXUS</title>
+<style>
+:root{
+  --bg:#091128;--panel:#0f1832;--line:#232d52;--text:#f1f5ff;--muted:#8e9bc4;
+  --purple:#9b8cff;--pink:#22c8ff;--cyan:#22c8ff;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --img-entry:url("img-entry.jpg");
+  --img-city:url("img-city.jpg");
+  --img-ring:url("img-ring.jpg");
+  --img-portal:url("img-portal.jpg");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+img{max-width:100%;display:block}
+
+/* ENTRY */
+#entry{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:flex-end;background:#091128;transition:opacity .85s,visibility .85s}
+#entry.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.entry-bg{position:absolute;inset:0;background:var(--img-entry) center 35%/cover no-repeat}
+.entry-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,#09112866 50%,#091128 82%)}
+.entry-content{position:relative;z-index:2;padding:0 24px 52px;text-align:center;animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.entry-content h1{font-size:clamp(40px,9vw,56px);font-weight:800;letter-spacing:0;margin-bottom:8px;background:linear-gradient(90deg,#e0c8ff,#a9b8ff,#9deaff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px #a78bfa88)}
+.entry-content p{color:#cfd8ff;font-size:14px;opacity:.9;margin-bottom:28px}
+.entry-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 40px;border-radius:999px;background:linear-gradient(120deg,#8b2fd0,#4c6ef5);color:#fff;font-weight:800;font-size:16px;box-shadow:0 12px 40px #4c6ef577,0 0 0 1px #ffffff22;transition:.25s}
+.entry-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 55px #a78bfa99}
+.entry-btn:active{transform:scale(.97)}
+
+/* APP */
+#app{min-height:100%;display:none;flex-direction:column}
+#app.show{display:flex}
+.shell{flex:1;max-width:980px;width:100%;margin:0 auto;padding:14px 14px calc(84px + var(--safe-b))}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:36px;height:36px;border-radius:11px;box-shadow:0 0 20px #4c6ef566}
+.brand-logo svg{width:18px;fill:#fff}
+.brand b{font-size:16px}
+.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+
+.btn{border-radius:12px;padding:11px 18px;background:linear-gradient(120deg,#8b2fd0,#4c6ef5);color:#fff;font-weight:700;font-size:13px;box-shadow:0 6px 20px #a78bfa33;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:#ffffff0a;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:#3a1824;color:#fecdd3;border:1px solid #6b3048;box-shadow:none}
+.btn.small{padding:7px 12px;font-size:12px}
+.btn.full{width:100%;justify-content:center}
+
+/* Hero with real image */
+.hero-banner{position:relative;height:200px;border-radius:20px;overflow:hidden;margin-bottom:16px;border:1px solid #33407a;box-shadow:0 12px 40px #00000066}
+.hero-bg{position:absolute;inset:0;background:var(--img-city) center 40%/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#091128f2 0%,#091128b3 40%,#09112833 75%,transparent 100%)}
+.hero-text{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;padding:20px 22px;max-width:55%}
+.hero-text h1{font-size:clamp(20px,4.2vw,26px);line-height:1.4;margin-bottom:10px;text-shadow:0 2px 12px #000}
+.hero-text h1 span{background:linear-gradient(90deg,#c8a8ff,#6fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-text .btn{align-self:flex-start}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.stat{background:#0f1832;border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:17px;margin-bottom:2px}
+.stat small{color:var(--muted);font-size:10px}
+
+.section-title{font-size:14px;font-weight:700;margin-bottom:10px;color:#d3dcff}
+
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.portal-card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0f1832;transition:transform .25s,box-shadow .25s}
+.portal-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px #00000066;border-color:#5262a8}
+.portal-art{height:100px;position:relative;overflow:hidden}
+.portal-art .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.portal-art .bg.a{background-image:var(--img-city)}
+.portal-art .bg.b{background-image:var(--img-ring)}
+.portal-art .bg.c{background-image:var(--img-portal)}
+.portal-art .overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#070d22f0);display:flex;align-items:flex-end;padding:10px 12px}
+.portal-art .type{font-size:10px;padding:3px 8px;border-radius:20px;background:#ffffff20;backdrop-filter:blur(6px)}
+.portal-body{padding:11px 13px 13px}
+.portal-body h3{font-size:13px;margin-bottom:3px;line-height:1.4}
+.portal-body p{color:var(--muted);font-size:11px;margin-bottom:8px}
+.portal-open{font-size:12px;font-weight:700;color:var(--purple)}
+
+.empty{text-align:center;padding:20px 14px 24px;border-radius:18px;border:1px dashed #33407a;background:#0a1229}
+.empty-visual{height:140px;border-radius:14px;margin:0 auto 14px;max-width:280px;background:var(--img-ring) center/cover no-repeat;border:1px solid #33407a;box-shadow:0 0 40px #a78bfa33}
+.empty h3{font-size:15px;margin-bottom:4px}
+.empty p{color:var(--muted);font-size:12px;margin-bottom:14px}
+
+.card{background:#0f1832;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:11px;color:#c4b5fd;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#0a1229;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa22}
+.field textarea{min-height:72px;resize:vertical;line-height:1.7}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.span2{grid-column:1/-1}
+
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.choice{padding:11px 10px;border-radius:12px;border:1px solid var(--line);background:#ffffff05;text-align:right;transition:.2s}
+.choice:hover,.choice.selected{border-color:var(--purple);background:#a78bfa15}
+.choice.selected{box-shadow:0 0 0 1px #a78bfa44}
+.choice span{display:block;font-size:12px;font-weight:600}
+.choice small{font-size:10px;color:var(--muted)}
+
+.stage-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.stage-count{font-size:11px;color:var(--muted)}
+.stage-progress{height:3px;background:#ffffff0c;border-radius:3px;margin-bottom:14px;overflow:hidden}
+.stage-progress i{display:block;height:100%;background:linear-gradient(90deg,#8b2fd0,#4c6ef5,#1fb6ff);transition:width .3s}
+.stage-actions{display:flex;gap:8px;margin-top:14px}
+
+.detail-hero{position:relative;height:150px;border-radius:16px;overflow:hidden;margin-bottom:12px;border:1px solid #33407a}
+.detail-hero .bg{position:absolute;inset:0;background:var(--img-city) center 40%/cover no-repeat}
+.detail-hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 15%,#091128f0)}
+.detail-hero-text{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px}
+.detail-hero-text h2{font-size:18px;margin-bottom:2px;text-shadow:0 2px 10px #000}
+.detail-hero-text p{font-size:11px;color:#cfd8ff}
+
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.station{background:#0d152c;border:1px solid var(--line);border-radius:11px;padding:9px;min-height:100px}
+.station .year{color:var(--pink);font-size:10px;font-weight:700;margin-bottom:3px}
+.station p{font-size:10px;color:#c3cbe6;line-height:1.65}
+.compare{display:grid;grid-template-columns:72px 1fr 1fr;gap:5px}
+.compare>div{padding:8px;border-radius:8px;background:#0d152c;border:1px solid #1c2542;font-size:11px}
+.compare .head{color:var(--muted);font-size:10px}
+.compare .axis{color:#d6defc;font-weight:700}
+.list-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.listbox{border:1px solid var(--line);border-radius:11px;padding:11px;background:#0d152c}
+.listbox h4{font-size:12px;margin-bottom:6px}
+.listbox ul{padding-right:14px;font-size:11px;color:#c3cbe6;line-height:1.8}
+.question{font-size:14px;line-height:1.8;color:#e6ecff}
+.notice{font-size:11px;color:#9aa6cf;padding:9px 12px;border-radius:10px;background:#a78bfa10;border:1px solid #33407a;margin:10px 0}
+
+.settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.settings-row:last-child{border:0}
+.settings-row b{font-size:13px}
+.settings-row p{font-size:11px;color:var(--muted);margin-top:2px}
+.file-label{display:inline-block}.file-label input{display:none}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#0b1330f2;border-top:1px solid var(--line);padding:6px 10px calc(8px + var(--safe-b));display:flex;justify-content:space-around;backdrop-filter:blur(14px)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:11px;color:var(--muted);font-size:10px}
+.nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+.nav-item.active{color:var(--purple);background:#a78bfa14}
+
+.modal-back{position:fixed;inset:0;background:#091128bb;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(10px)}
+.modal-back.show{display:flex}
+.modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:#0f1832;border:1px solid #33407a;border-radius:16px;padding:18px}
+.modal h2{font-size:16px;margin-bottom:6px}
+.modal .sub{color:var(--muted);font-size:12px;margin-bottom:12px}
+.toast{position:fixed;bottom:calc(76px + var(--safe-b));left:50%;transform:translateX(-50%);background:#16203f;border:1px solid #3e4d8a;padding:10px 18px;border-radius:11px;z-index:60;font-size:12px;display:none;white-space:nowrap}
+.toast.show{display:block;animation:up .25s ease}
+.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+@media(max-width:680px){
+  .hero-banner{height:170px}
+  .hero-text{max-width:70%}
+  .portal-grid{grid-template-columns:1fr}
+  .choice-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}.span2{grid-column:auto}
+  .timeline{grid-template-columns:1fr 1fr}.station:last-child:nth-child(odd){grid-column:1/-1}
+  .compare{grid-template-columns:56px 1fr 1fr}
+  .list-two{grid-template-columns:1fr}
+  .desktop-nav{display:none}
+}
+@media(min-width:681px){
+  .bottom-nav{display:none}
+  .shell{padding-bottom:32px}
+  .desktop-nav{display:flex;gap:6px;margin-bottom:12px}
+  .desktop-nav .nav-item{flex:none;flex-direction:row;gap:7px;padding:8px 14px;font-size:12px;border-radius:11px}
+  .desktop-nav .nav-item svg{width:15px;height:15px}
+}
+.entry-logo{width:104px;height:104px;border-radius:28px;margin:0 auto 14px;box-shadow:0 0 50px #4c6ef588,0 0 0 1px #ffffff1a}
+.entry-latin{font-size:13px;letter-spacing:8px;color:#9deaff;margin:-2px 0 10px;padding-left:8px}
+.stat b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body{-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+
+<div id="entry">
+  <div class="entry-bg"></div>
+  <div class="entry-content">
+    <img class="entry-logo" src="logo-mark.png" alt="NEXUS" width="104" height="104">
+    <h1>نکسوس</h1>
+    <div class="entry-latin">NEXUS</div>
+    <p>درگاه‌های زندگی ممکن</p>
+    <button class="entry-btn" id="enterBtn">ورود ←</button>
+  </div>
+</div>
+
+<div id="app">
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="logo-mark.png" alt="NEXUS" width="36" height="36">
+        <b>نکسوس</b>
+      </div>
+      <span class="pill" id="worldCountPill">۰</span>
+    </header>
+    <nav class="desktop-nav" id="desktopNav"></nav>
+    <main id="view"></main>
+  </div>
+  <nav class="bottom-nav" id="bottomNav"></nav>
+</div>
+
+<div class="modal-back" id="modalBack"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const KEY='nexus_personal_v3';
+const TYPES=['ازدواج یا نکردن','مهاجرت یا ماندن','تغییر رشته یا شغل','ادامه تحصیل','بچه‌دار شدن یا نشدن','برگشتن به شهر زادگاه','قطع یا ادامه یک رابطه','تصمیم آزاد'];
+const TYPE_ICONS=['♡','✦','⌘','⌂','☼','⌖','↔','✧'];
+const TYPE_HINTS=['مسیر عاطفی','جایی دیگر','شغل تازه','تحصیل','خانواده','ریشه‌ها','رابطه','آزاد'];
+const CARD_CLASS=['a','b','c'];
+
+let data=load(), page='dashboard', activeId=null, editingId=null;
+
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function yearNow(){return new Date().getFullYear()}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{profile:null,worlds:[]}}catch{return{profile:null,worlds:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function openModal(h){$('#modal').innerHTML=h;$('#modalBack').classList.add('show')}
+function closeModal(){$('#modalBack').classList.remove('show')}
+$('#modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+
+$('#enterBtn').onclick=()=>{
+  $('#entry').classList.add('hidden');
+  setTimeout(()=>{
+    $('#entry').style.display='none';
+    $('#app').classList.add('show');
+    if(!data.profile) profileForm(true); else render();
+  },800);
+};
+
+function nav(p){page=p;render()}
+function render(){
+  buildNav();
+  $('#worldCountPill').textContent=data.worlds.length;
+  if(page==='dashboard') dashboard();
+  else if(page==='create') decisionForm();
+  else if(page==='detail') detailPage();
+  else if(page==='profile') profilePage();
+  else if(page==='settings') settingsPage();
+}
+
+function buildNav(){
+  const items=[
+    {id:'dashboard',label:'جهان‌ها',icon:'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z'},
+    {id:'create',label:'درگاه',icon:'M12 5v14M5 12h14'},
+    {id:'profile',label:'من',icon:'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8'},
+    {id:'settings',label:'تنظیمات',icon:'M12 15a3 3 0 100-6 3 3 0 000 6z'}
+  ];
+  const html=items.map(it=>`<button class="nav-item ${page===it.id||(page==='detail'&&it.id==='dashboard')?'active':''}" data-nav="${it.id}"><svg viewBox="0 0 24 24"><path d="${it.icon}"/></svg>${it.label}</button>`).join('');
+  $('#bottomNav').innerHTML=html;
+  $('#desktopNav').innerHTML=html;
+  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{if(b.dataset.nav==='create')editingId=null;nav(b.dataset.nav)});
+}
+
+function dashboard(){
+  const worlds=data.worlds.slice();
+  const name=data.profile?.name||'';
+
+  $('#view').innerHTML=`
+<div class="hero-banner">
+  <div class="hero-bg"></div>
+  <div class="hero-text">
+    <h1>${name?`سلام ${esc(name)}`:'سلام'}،<br><span>کدام مسیر؟</span></h1>
+    <button class="btn" id="newWorld">＋ دنیای تازه</button>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>${data.worlds.length}</b><small>دنیا</small></div>
+  <div class="stat"><b>${esc(data.profile?.city||'—')}</b><small>شهر</small></div>
+  <div class="stat"><b>${esc(data.profile?.status||'—')}</b><small>وضعیت</small></div>
+</div>
+
+<div class="section-title">جهان‌های تو</div>
+${worlds.length?`<div class="portal-grid">${worlds.map((w,i)=>`
+<article class="portal-card">
+  <div class="portal-art">
+    <div class="bg ${CARD_CLASS[i%3]}"></div>
+    <div class="overlay"><span class="type">${esc(w.type)}</span></div>
+  </div>
+  <div class="portal-body">
+    <h3>${esc(w.title)}</h3>
+    <p>${esc(w.branchYear)} · ${esc(w.destination||data.profile?.city||'')}</p>
+    <button class="portal-open" data-open="${w.id}">ورود ←</button>
+  </div>
+</article>`).join('')}</div>`:`
+<div class="empty">
+  <div class="empty-visual"></div>
+  <h3>اولین درگاه را باز کن</h3>
+  <p>یک تصمیم کافی‌ست</p>
+  <button class="btn" id="emptyCreate">شروع ←</button>
+</div>`}`;
+
+  $('#newWorld')?.addEventListener('click',()=>{editingId=null;nav('create')});
+  $('#emptyCreate')?.addEventListener('click',()=>{editingId=null;nav('create')});
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{activeId=b.dataset.open;nav('detail')});
+}
+
+function decisionForm(){
+  let w=data.worlds.find(x=>x.id===editingId)||{};
+  let step=1;
+  const values={type:w.type||TYPES[0],title:w.title||'',branchYear:w.branchYear||yearNow()-2,destination:w.destination||'',reason:w.reason||'',chosen:w.chosen||''};
+
+  function draw(){
+    const progress=step/3*100;
+    let body='';
+    if(step===1) body=`
+<div class="choice-grid">${TYPES.map((t,i)=>`<button type="button" class="choice ${values.type===t?'selected':''}" data-type="${esc(t)}">
+  <span>${TYPE_ICONS[i]} ${esc(t)}</span><small>${TYPE_HINTS[i]}</small>
+</button>`).join('')}</div>
+<div class="field" style="margin-top:12px"><label>نام دنیا</label><input id="wTitle" maxlength="80" value="${esc(values.title)}" placeholder="مثلاً زندگی در استانبول"></div>`;
+
+    if(step===2) body=`
+<div class="form-grid">
+  <div class="field"><label>سال شروع</label><input id="wYear" type="number" min="1900" max="${yearNow()}" value="${esc(values.branchYear)}"></div>
+  <div class="field span2"><label>مقصد (اختیاری)</label><input id="wDestination" value="${esc(values.destination)}" placeholder="برلین، شیراز..."></div>
+</div>`;
+
+    if(step===3) body=`
+<div class="field"><label>چرا مهم بود؟</label><textarea id="wReason" maxlength="200" rows="2" placeholder="انگیزه‌ات را بنویس...">${esc(values.reason)}</textarea></div>
+<div class="field"><label>در واقعیت چه کردی؟</label><textarea id="wChosen" maxlength="200" rows="2" placeholder="انتخاب واقعی‌ات...">${esc(values.chosen)}</textarea></div>`;
+
+    $('#view').innerHTML=`
+<div class="stage-head">
+  <button class="btn secondary small" id="cancelDecision">←</button>
+  <span class="stage-count">${step} / ۳</span>
+</div>
+<div class="stage-progress"><i style="width:${progress}%"></i></div>
+<div class="card">
+  ${body}
+  <div class="stage-actions">
+    ${step>1?'<button class="btn secondary" id="prevStep">قبلی</button>':''}
+    <button class="btn" id="nextStep">${step===3?(editingId?'ذخیره':'ساخت'):'ادامه ←'}</button>
+  </div>
+</div>`;
+
+    $('#cancelDecision').onclick=()=>{editingId=null;nav('dashboard')};
+    if(step===1){
+      document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{values.title=$('#wTitle').value;values.type=b.dataset.type;draw()});
+      $('#wTitle').oninput=e=>values.title=e.target.value;
+    }
+    if(step===2){$('#wYear').oninput=e=>values.branchYear=e.target.value;$('#wDestination').oninput=e=>values.destination=e.target.value}
+    if(step===3){$('#wReason').oninput=e=>values.reason=e.target.value;$('#wChosen').oninput=e=>values.chosen=e.target.value}
+    $('#prevStep')?.addEventListener('click',()=>{step--;draw()});
+    $('#nextStep').onclick=()=>{
+      if(step===1){values.title=$('#wTitle').value.trim();if(!values.title){toast('نام دنیا را بنویس');return}step=2;draw();return}
+      if(step===2){values.branchYear=Number($('#wYear').value);values.destination=$('#wDestination').value.trim();if(!Number.isInteger(values.branchYear)||values.branchYear<1900||values.branchYear>yearNow()){toast('سال معتبر نیست');return}step=3;draw();return}
+      values.reason=$('#wReason').value.trim();values.chosen=$('#wChosen').value.trim();
+      if(!values.reason||!values.chosen){toast('هر دو جمله لازم است');return}
+      const v={...values,branchYear:Number(values.branchYear)};
+      let id;
+      if(editingId){id=editingId;Object.assign(data.worlds.find(x=>x.id===editingId),v)}
+      else{id=crypto.randomUUID?crypto.randomUUID():String(Date.now());data.worlds.unshift({...v,id,created:Date.now(),oldProfile:false,profileSnapshot:{...data.profile}})}
+      save();activeId=id;editingId=null;toast('ساخته شد ✦');nav('detail');
+    };
+  }
+  draw();
+}
+
+function worldModel(w){
+  const p=w.profileSnapshot||data.profile||{};
+  let baseCity=p.city||'شهر', baseWork=p.work||'—', baseRel=p.status||'—';
+  let dest=w.destination?.trim()||'', type=w.type, place=baseCity, work=baseWork, rel=baseRel;
+  if(type==='مهاجرت یا ماندن'&&dest){place=dest;work='بازار کار مقصد'}
+  if(type==='ازدواج یا نکردن'){rel='زندگی مشترک احتمالی';if(dest)place=dest}
+  if(type==='تغییر رشته یا شغل'){work='مسیر: '+w.title}
+  if(type==='ادامه تحصیل'){work='تحصیل مرتبط';if(dest)place=dest}
+  if(type==='بچه‌دار شدن یا نشدن'){rel='والدگری احتمالی'}
+  if(type==='برگشتن به شهر زادگاه'){place=[p.birthCity,p.birthCountry].filter(Boolean).join('، ')||'زادگاه'}
+  if(type==='قطع یا ادامه یک رابطه'){rel='مسیر رابطه طبق تصمیم'}
+  if(type==='تصمیم آزاد'){place=dest||baseCity;work='مسیر: '+w.title}
+
+  const points=[{label:'انشعاب',year:+w.branchYear,kind:'branch'},{label:'+۲',year:+w.branchYear+2,kind:'f'},{label:'+۵',year:+w.branchYear+5,kind:'f'},{label:'+۱۰',year:+w.branchYear+10,kind:'f'},{label:'امروز',year:yearNow(),kind:'today'}].filter(pt=>pt.kind==='branch'||pt.kind==='today'||pt.year<yearNow()).sort((a,b)=>a.year-b.year);
+  const stations=points.map(pt=>({label:pt.label,year:pt.year,text:pt.kind==='branch'?`جدا شدن از ${baseCity} با «${w.title}»`:pt.kind==='today'?`احتمال زندگی در ${place} · ${work} · ${rel}`:`ادامه در ${place} · ${work}`}));
+  let lost,gained;
+  if(type==='مهاجرت یا ماندن'){lost=[`حضور در ${baseCity}`,`مسیر «${w.chosen}»`];gained=[`زندگی در ${dest||'مقصد'}`,`تجربه تازه`]}
+  else if(['ازدواج یا نکردن','قطع یا ادامه یک رابطه','بچه‌دار شدن یا نشدن'].includes(type)){lost=[`وضعیت فعلی: ${baseRel}`,`انتخاب: ${w.chosen}`];gained=[`شکل دیگر رابطه`,`پاسخ به انگیزه`]}
+  else{lost=[`مسیر «${w.chosen}»`,`ثبات فعلی`];gained=[`مسیر «${w.title}»`,`پیگیری انگیزه`]}
+  return{baseCity,baseWork,baseRel,place,work,rel,stations,lost,gained};
+}
+
+function typeQuestion(t){
+  if(t==='مهاجرت یا ماندن')return `کدام بخش زندگی فعلی را می‌خواستی حفظ کنی؟`;
+  if(t==='ازدواج یا نکردن'||t==='قطع یا ادامه یک رابطه')return `چه نیازی مهم‌تر بود؟`;
+  return `امروز با همان انگیزه چه می‌کنی؟`;
+}
+
+function detailPage(){
+  const w=data.worlds.find(x=>x.id===activeId);
+  if(!w){$('#view').innerHTML=`<div class="empty"><div class="empty-visual"></div><h3>دنیایی نیست</h3><button class="btn" id="detailCreate">ساخت</button></div>`;$('#detailCreate').onclick=()=>nav('create');return}
+  const m=worldModel(w);
+  $('#view').innerHTML=`
+<div class="detail-hero">
+  <div class="bg"></div>
+  <div class="detail-hero-text">
+    <h2>${esc(w.title)}</h2>
+    <p>${esc(w.type)} · ${esc(w.branchYear)}</p>
+  </div>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+  <button class="btn secondary small" id="backDash">← بازگشت</button>
+  <button class="btn secondary small" id="editWorld">ویرایش</button>
+  <button class="btn danger small" id="deleteWorld">حذف</button>
+</div>
+<div class="notice">روایت احتمالی بر اساس اطلاعات خودت</div>
+
+<div class="card"><h3 style="font-size:13px;margin-bottom:10px">نقطه انشعاب</h3>
+<div class="compare">
+  <div class="head"> </div><div class="head">واقعیت</div><div class="head">جایگزین</div>
+  <div class="axis">سال</div><div>${esc(w.branchYear)}</div><div>${esc(w.branchYear)}</div>
+  <div class="axis">مکان</div><div>${esc(m.baseCity)}</div><div>${esc(w.destination||m.place)}</div>
+  <div class="axis">انتخاب</div><div>${esc(w.chosen)}</div><div>${esc(w.title)}</div>
+</div></div>
+
+<div class="card"><h3 style="font-size:13px;margin-bottom:10px">خط زمان</h3>
+<div class="timeline">${m.stations.map(s=>`<div class="station"><div class="year">${esc(s.label)} · ${s.year}</div><p>${esc(s.text)}</p></div>`).join('')}</div></div>
+
+<div class="card"><h3 style="font-size:13px;margin-bottom:10px">مقایسه</h3>
+<div class="compare">
+  <div class="head"> </div><div class="head">فعلی</div><div class="head">اگر...</div>
+  <div class="axis">مکان</div><div>${esc(m.baseCity)}</div><div>${esc(m.place)}</div>
+  <div class="axis">رابطه</div><div>${esc(m.baseRel)}</div><div>${esc(m.rel)}</div>
+  <div class="axis">کار</div><div>${esc(m.baseWork)}</div><div>${esc(m.work)}</div>
+</div></div>
+
+<div class="card"><h3 style="font-size:13px;margin-bottom:10px">هزینه / به‌دست‌آمده</h3>
+<div class="list-two">
+  <div class="listbox"><h4 style="color:#fda4af">از دست می‌رفت</h4><ul>${m.lost.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="listbox"><h4 style="color:#86efac">به‌دست می‌آمد</h4><ul>${m.gained.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+</div></div>
+
+<div class="card"><h3 style="font-size:13px;margin-bottom:8px">سؤال</h3>
+<p class="question">${esc(typeQuestion(w.type))}</p></div>`;
+
+  $('#backDash').onclick=()=>nav('dashboard');
+  $('#editWorld').onclick=()=>{editingId=w.id;nav('create')};
+  $('#deleteWorld').onclick=()=>confirmAction('حذف این دنیا؟',()=>{data.worlds=data.worlds.filter(x=>x.id!==w.id);save();activeId=null;toast('حذف شد');nav('dashboard')});
+}
+
+function profileForm(isFirst){
+  const p=data.profile||{};
+  $('#view').innerHTML=`
+<div class="card">
+  <h3 style="font-size:15px;margin-bottom:14px">${isFirst?'واقعیت پایه':'ویرایش'}</h3>
+  <div class="form-grid">
+    <div class="field"><label>نام</label><input id="pName" value="${esc(p.name||'')}" maxlength="40"></div>
+    <div class="field"><label>سال تولد</label><input id="pBirth" type="number" min="1920" max="${yearNow()}" value="${esc(p.birth||'')}"></div>
+    <div class="field"><label>شهر تولد</label><input id="pBirthCity" value="${esc(p.birthCity||'')}"></div>
+    <div class="field"><label>کشور</label><input id="pBirthCountry" value="${esc(p.birthCountry||'')}"></div>
+    <div class="field"><label>شهر فعلی</label><input id="pCity" value="${esc(p.city||'')}"></div>
+    <div class="field"><label>وضعیت</label><input id="pStatus" value="${esc(p.status||'')}" placeholder="مجرد / متأهل..."></div>
+    <div class="field span2"><label>شغل</label><input id="pWork" value="${esc(p.work||'')}"></div>
+    <div class="field span2"><label>ارزش اصلی</label><input id="pValue" value="${esc(p.value||'')}"></div>
+  </div>
+  <div class="stage-actions">
+    ${!isFirst?'<button class="btn secondary" id="cancelProfile">انصراف</button>':''}
+    <button class="btn" id="saveProfile">${isFirst?'ورود ←':'ذخیره'}</button>
+  </div>
+</div>`;
+  $('#cancelProfile')?.addEventListener('click',()=>nav('profile'));
+  $('#saveProfile').onclick=()=>{
+    const name=$('#pName').value.trim(),city=$('#pCity').value.trim();
+    if(!name||!city){toast('نام و شهر لازم است');return}
+    if(data.profile) data.worlds.forEach(w=>{if(!w.oldProfile)w.oldProfile=true});
+    data.profile={name,birth:Number($('#pBirth').value)||null,birthCity:$('#pBirthCity').value.trim(),birthCountry:$('#pBirthCountry').value.trim(),city,status:$('#pStatus').value.trim(),work:$('#pWork').value.trim(),value:$('#pValue').value.trim()};
+    save();toast('ذخیره شد');nav('dashboard');
+  };
+}
+
+function profilePage(){
+  const p=data.profile; if(!p){profileForm(true);return}
+  $('#view').innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+  <h3 style="font-size:15px">واقعیت پایه</h3>
+  <button class="btn small" id="editProfile">ویرایش</button>
+</div>
+<div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+  ${[['نام',p.name],['تولد',p.birth||'—'],['شهر تولد',p.birthCity||'—'],['کشور',p.birthCountry||'—'],['شهر فعلی',p.city],['وضعیت',p.status||'—'],['شغل',p.work||'—'],['ارزش',p.value||'—']].map(([a,b])=>`<div style="padding:10px;border-bottom:1px solid var(--line)"><div class="tiny">${a}</div><div style="margin-top:3px;font-size:13px">${esc(b)}</div></div>`).join('')}
+</div>`;
+  $('#editProfile').onclick=()=>profileForm(false);
+}
+
+function settingsPage(){
+  $('#view').innerHTML=`
+<div class="card">
+  <div class="settings-row" id="installRow" style="display:none"><div><b>نصب اپ</b><p>افزودن به صفحه اصلی گوشی</p></div><button class="btn small" id="installBtn">نصب</button></div>
+  <div class="settings-row"><div><b>خروجی JSON</b><p>پشتیبان کامل</p></div><button class="btn secondary small" id="export">دانلود</button></div>
+  <div class="settings-row"><div><b>بازیابی</b><p>از فایل JSON</p></div><label class="btn secondary small file-label">انتخاب فایل<input type="file" id="importFile" accept=".json"></label></div>
+  <div class="settings-row"><div><b>حریم خصوصی</b><p>فقط روی همین دستگاه · بدون سرور</p></div></div>
+  <div class="settings-row"><div><b>بازنشانی</b><p>حذف همه داده‌ها</p></div><button class="btn danger small" id="reset">بازنشانی</button></div>
+</div>`;
+  const ir=$('#installRow');
+  if(deferredPrompt&&ir){ir.style.display='flex';$('#installBtn').onclick=async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;ir.style.display='none'}}
+  $('#export').onclick=()=>{const b=new Blob([JSON.stringify({app:'NEXUS',version:3,data},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nexus-backup.json';a.click();URL.revokeObjectURL(a.href);toast('آماده شد')};
+  $('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);const d=o.data||o;if(!d.profile||!Array.isArray(d.worlds))throw 0;confirmAction('جایگزینی داده‌ها؟',()=>{data=d;save();toast('بازیابی شد');nav('dashboard')})}catch{toast('فایل نامعتبر')}};r.readAsText(f);e.target.value=''};
+  $('#reset').onclick=()=>confirmAction('همه چیز پاک شود؟',()=>{localStorage.removeItem(KEY);data={profile:null,worlds:[]};closeModal();$('#app').classList.remove('show');$('#entry').style.display='';$('#entry').classList.remove('hidden');toast('بازنشانی شد')});
+}
+
+function confirmAction(msg,fn){
+  openModal(`<h2>تأیید</h2><p class="sub">${esc(msg)}</p><div class="actions"><button class="btn danger" id="yes">بله</button><button class="btn secondary" id="no">خیر</button></div>`);
+  $('#no').onclick=closeModal;$('#yes').onclick=()=>{closeModal();fn()};
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+})();
+</script>
+</body>
+</html>
